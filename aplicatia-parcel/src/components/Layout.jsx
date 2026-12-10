@@ -1,3 +1,4 @@
+import ProductImage from './ProductImage';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { searchProducts } from './script';
@@ -109,7 +110,7 @@ export default function Layout({ allProducts, cartCount, favoritesCount }) {
                                 {suggestions.map((product) => (
                                     <li key={product.id}>
                                         <Link to={`/produs/${product.id}`} onClick={() => setTerm('')}>
-                                            <img src={product.img} alt="" />
+                                           <ProductImage product={product} alt="" />
                                             <span className="search-item-info">
                                                 <span className="search-brand">{product.brand}</span>
                                                 <span className="search-name">{product.name}</span>

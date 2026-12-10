@@ -21,7 +21,7 @@ export default function Favorite({ favorites, toggleFavorite, addToCart }) {
                     favorites.map((product) => (
                         <article className="fav-compact-card" key={product.id}>
                             <Link to={`/produs/${product.id}`} aria-label={`Vezi detalii pentru ${product.name}`}>
-                                <img src={product.img} alt={product.name} className="fav-compact-img" />
+                               <ProductImage product={product} className="fav-compact-img" />
                             </Link>
                             <div className="fav-compact-details">
                                 <span className="fav-compact-brand">{product.brand}</span>

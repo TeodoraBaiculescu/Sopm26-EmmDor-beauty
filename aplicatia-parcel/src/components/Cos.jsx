@@ -1,3 +1,4 @@
+import ProductImage from './ProductImage';
 import { Link } from 'react-router-dom';
 import { formatPrice } from '../utils/format';
 
@@ -38,7 +39,7 @@ export default function Cos({ cartItems, updateCartQty, removeFromCart }) {
                                 {cartItems.map((line) => (
                                     <tr key={line.lineId}>
                                         <td>
-                                            <img src={line.product.img} className="cart-item-img" alt={line.product.name} />
+                                            <ProductImage product={line.product} className="cart-item-img" />
                                         </td>
                                         <td>
                                             <strong>{line.product.brand}</strong><br />

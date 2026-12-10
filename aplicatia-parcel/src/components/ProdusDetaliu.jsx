@@ -1,3 +1,4 @@
+import ProductImage from './ProductImage';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { findProductById } from './script';
@@ -93,7 +94,7 @@ export default function ProdusDetaliu({ favorites, addToCart, toggleFavorite }) 
 
             <div className="p-page-container">
                 <div className="p-img-wrapper">
-                    <img src={displayImg} alt={product.name} />
+                    <ProductImage product={product} fallback={displayImg} />
                 </div>
 
                 <div className="p-info-wrapper">
@@ -198,42 +199,6 @@ export default function ProdusDetaliu({ favorites, addToCart, toggleFavorite }) 
                         </div>
                     </div>
 
-                    {catalog.status === 'loading' && (
-                        <p className="catalog-note" role="status">
-                            Se încarcă datele din catalogul mondial…
-                        </p>
-                    )}
-
-                    {catalog.status === 'error' && (
-                        <p className="catalog-note">
-                            Catalogul mondial este indisponibil momentan.
-                        </p>
-                    )}
-
-                    {catalog.status === 'success' && catalog.count > 0 && (
-                        <aside className="catalog-card" aria-label={`${product.brand} în catalogul Open Beauty Facts`}>
-                            <h4>
-                                <i className="fa-solid fa-globe" aria-hidden="true"></i>
-                                Din catalogul mondial
-                            </h4>
-                            <p>
-                                <strong>{catalog.count}</strong> produse {product.brand} în Open Beauty Facts
-                            </p>
-                            {catalog.sample && (
-                                <p>
-                                    Ex.:{' '}
-                                    <a href={catalog.sample.url} target="_blank" rel="noreferrer">
-                                        {catalog.sample.name}
-                                    </a>
-                                    {catalog.sample.quantity ? ` · ${catalog.sample.quantity}` : ''}
-                                </p>
-                            )}
-                            <a className="catalog-card-link" href={catalog.url} target="_blank" rel="noreferrer">
-                                Vezi brandul în catalog{' '}
-                                <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                            </a>
-                        </aside>
-                    )}
                 </div>
             </div>
         </>
